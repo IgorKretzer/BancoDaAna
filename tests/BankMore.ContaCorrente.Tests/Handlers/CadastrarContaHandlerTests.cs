@@ -26,7 +26,7 @@ public class CadastrarContaHandlerTests
         var command = new CadastrarContaCommand
         {
             Cpf = "11144477735", // CPF válido
-            Nome = "João Silva",
+            Nome = "Igor Kretzer",
             Senha = "123456"
         };
 
@@ -53,7 +53,7 @@ public class CadastrarContaHandlerTests
         var command = new CadastrarContaCommand
         {
             Cpf = "123",
-            Nome = "João Silva",
+            Nome = "Igor Kretzer",
             Senha = "123456"
         };
 
@@ -62,7 +62,7 @@ public class CadastrarContaHandlerTests
 
         //Assert
         result.IsFailure.Should().BeTrue();
-        result.ErrorType.Should().Be(ErrorTypes.INVALIDDOCUMENT);
+        result.ErrorType.Should().Be(ErrorTypes.INVALID_DOCUMENT);
     }
 
     [Fact]
@@ -72,7 +72,7 @@ public class CadastrarContaHandlerTests
         var command = new CadastrarContaCommand
         {
             Cpf = "11144477735", // CPF válido
-            Nome = "João Silva",
+            Nome = "Igor Kretzer",
             Senha = "123" // Senha inválida (menos de 6 caracteres)
         };
 
@@ -81,6 +81,6 @@ public class CadastrarContaHandlerTests
 
         //Assert
         result.IsFailure.Should().BeTrue();
-        result.ErrorType.Should().Be(ErrorTypes.INVALIDVALUE);
+        result.ErrorType.Should().Be(ErrorTypes.INVALID_VALUE);
     }
 }

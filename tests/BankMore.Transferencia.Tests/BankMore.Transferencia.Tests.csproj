@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\BankMore.Transferencia.Domain\BankMore.Transferencia.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Domain\Transferencia\BankMore.Transferencia.Domain.csproj" />
     <ProjectReference Include="..\..\src\BankMore.Shared\BankMore.Shared.csproj" />
   </ItemGroup>
 

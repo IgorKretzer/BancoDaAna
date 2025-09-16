@@ -98,7 +98,7 @@ public class EfetuarTransferenciaHandlerTests
         // Assert
         result.IsFailure.Should().BeTrue();
         result.Error.Should().Be("Valor deve ser positivo");
-        result.ErrorType.Should().Be(ErrorTypes.INVALIDVALUE);
+        result.ErrorType.Should().Be(ErrorTypes.INVALID_VALUE);
     }
 
     [Fact]
@@ -119,7 +119,7 @@ public class EfetuarTransferenciaHandlerTests
                 It.IsAny<string>(), 
                 It.IsAny<decimal>(), 
                 It.IsAny<string>()))
-            .ReturnsAsync(Result.Failure("Saldo insuficiente", ErrorTypes.INSUFFICIENTFUNDS));
+            .ReturnsAsync(Result.Failure("Saldo insuficiente", ErrorTypes.INSUFFICIENT_FUNDS));
 
         // Act
         var result = await handler.Handle(command, CancellationToken.None);
@@ -127,7 +127,7 @@ public class EfetuarTransferenciaHandlerTests
         // Assert
         result.IsFailure.Should().BeTrue();
         result.Error.Should().Be("Falha no débito: Saldo insuficiente");
-        result.ErrorType.Should().Be(ErrorTypes.TRANSFERFAILED);
+        result.ErrorType.Should().Be(ErrorTypes.TRANSFER_FAILED);
     }
 
     [Fact]
@@ -155,7 +155,7 @@ public class EfetuarTransferenciaHandlerTests
                 It.IsAny<int>(), 
                 It.IsAny<decimal>(), 
                 It.IsAny<string>()))
-            .ReturnsAsync(Result.Failure("Conta destino inativa", ErrorTypes.INACTIVEACCOUNT));
+            .ReturnsAsync(Result.Failure("Conta destino inativa", ErrorTypes.INACTIVE_ACCOUNT));
 
         // Act
         var result = await handler.Handle(command, CancellationToken.None);
@@ -163,7 +163,7 @@ public class EfetuarTransferenciaHandlerTests
         // Assert
         result.IsFailure.Should().BeTrue();
         result.Error.Should().Be("Falha no crédito: Conta destino inativa");
-        result.ErrorType.Should().Be(ErrorTypes.TRANSFERFAILED);
+        result.ErrorType.Should().Be(ErrorTypes.TRANSFER_FAILED);
     }
 
     [Fact]
@@ -192,6 +192,6 @@ public class EfetuarTransferenciaHandlerTests
         // Assert
         result.IsFailure.Should().BeTrue();
         result.Error.Should().Be("Erro interno: Erro de conexão");
-        result.ErrorType.Should().Be(ErrorTypes.INTERNALERROR);
+        result.ErrorType.Should().Be(ErrorTypes.INTERNAL_ERROR);
     }
 }
